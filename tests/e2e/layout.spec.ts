@@ -85,3 +85,24 @@ test.describe("Calcudoku at 320px", () => {
     expect(clue).toBeGreaterThanOrEqual(10);
   });
 });
+
+test.describe("Minesweeper on a tall screen", () => {
+  test.use({ viewport: { width: 768, height: 1024 } });
+
+  test("the Dig/Flag toggle sits just under the board", async ({ page }) => {
+    await page.goto("/minesweeper");
+    const board = page.locator("[data-game-keys]");
+    const dig = page.getByRole("button", { name: "Dig" });
+    await expect(board).toBeVisible();
+    await expect(dig).toBeVisible();
+    // The toggle slides up as it fades in, so read the gap once it has settled.
+    const gap = async () => {
+      const boardBox = await board.boundingBox();
+      const digBox = await dig.boundingBox();
+      if (!boardBox || !digBox) throw new Error("board or toggle has no box");
+      return digBox.y - (boardBox.y + boardBox.height);
+    };
+    await expect.poll(gap, { message: "space between board and toggle" }).toBeLessThanOrEqual(32);
+    expect(await gap(), "space between board and toggle").toBeGreaterThanOrEqual(16);
+  });
+});
