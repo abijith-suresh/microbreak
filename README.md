@@ -9,6 +9,8 @@ Play at [microbreak.vercel.app](https://microbreak.vercel.app).
 - [Sudoku](https://microbreak.vercel.app/sudoku): 4×4, 6×6, or 9×9 boards
 - [Wordle](https://microbreak.vercel.app/wordle): 4, 5, or 6 letter words
 - [Minesweeper](https://microbreak.vercel.app/minesweeper): presets sized for phones and desktops
+- [Calcudoku](https://microbreak.vercel.app/calcudoku): 4×4, 5×5, or 6×6 boards
+- [Nonograms](https://microbreak.vercel.app/nonograms): 5×5, 10×10, or 15×15 pictures
 
 Drop a game the moment your agent needs you. It saves as you play, so you pick up exactly where
 you left off, even after closing the tab. Play as long as you like.
