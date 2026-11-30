@@ -20,7 +20,7 @@ bun run dev
 bun run verify
 ```
 
-This runs type-check, lint, format check, unit tests, and a production build. Run it before you
+This runs type-check, lint, format check, unit and component tests, and a production build. Run it before you
 push.
 
 If you change anything in the UI, also run the browser tests. Install the browsers once:
@@ -51,4 +51,5 @@ that needs accounts, a backend, tracking, or streaks will be turned down.
 Copy the shape of an existing game such as Minesweeper. Each game has a pure logic engine
 (`src/lib/<game>.ts`) with unit tests, a session validator, a SolidJS state module
 (`src/lib/<game>Game.ts`), components in `src/components/`, and a page in `src/pages/`. Then
-register it in `src/data/games.ts` and `src/lib/storageKeys.ts`.
+register it in `src/data/games.ts` and `src/lib/storageKeys.ts`, and give it a home card in
+`src/components/previews/`.

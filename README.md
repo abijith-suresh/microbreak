@@ -13,8 +13,8 @@ Play at [microbreak.vercel.app](https://microbreak.vercel.app).
 Drop a game the moment your agent needs you. It saves as you play, so you pick up exactly where
 you left off, even after closing the tab. Play as long as you like.
 
-Everything stays in your browser. There are no accounts, ads, tracking, streaks, notifications,
-or leaderboards.
+Each game keeps your personal best. Everything stays in your browser. There are no accounts, ads,
+tracking, streaks, notifications, or leaderboards.
 
 ## Run it locally
 
