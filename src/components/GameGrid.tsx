@@ -2,6 +2,7 @@ import { type Component, createSignal, For, onCleanup, onMount } from "solid-js"
 import { getShownGames } from "@/data/games";
 import { MiniCalcudokuGrid } from "./previews/MiniCalcudokuGrid";
 import { MiniMinesweeperGrid } from "./previews/MiniMinesweeperGrid";
+import { MiniNonogramsGrid } from "./previews/MiniNonogramsGrid";
 import { MiniSudokuGrid } from "./previews/MiniSudokuGrid";
 import { MiniWordleGrid } from "./previews/MiniWordleGrid";
 
@@ -10,6 +11,7 @@ const PREVIEWS: Record<string, Component<{ animated: boolean }>> = {
   Wordle: MiniWordleGrid,
   Minesweeper: MiniMinesweeperGrid,
   Calcudoku: MiniCalcudokuGrid,
+  Nonograms: MiniNonogramsGrid,
 };
 
 /**
@@ -38,7 +40,8 @@ export default function GameGrid() {
   const stop = (name: string) => setActive((current) => (current === name ? null : current));
 
   return (
-    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+    // Rows of two, then three, with a short last row centred under the full ones.
+    <ul class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-5">
       <For each={cards}>
         {(game) => {
           const Preview = PREVIEWS[game.name];
@@ -46,7 +49,7 @@ export default function GameGrid() {
           // Morphs into the game's board and title (see GameScreen).
           const slug = game.name.toLowerCase();
           return (
-            <li>
+            <li class="sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
               <a
                 href={game.href}
                 data-animating={animated()}

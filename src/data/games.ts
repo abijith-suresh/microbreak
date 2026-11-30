@@ -13,12 +13,7 @@ export const games: Game[] = [
   { name: "Minesweeper", href: "/minesweeper", line: "Clear the board, dodge the mines" },
   { name: "2048", href: "/2048", line: "Slide the tiles to 2048", enabled: false },
   { name: "Calcudoku", href: "/calcudoku", line: "Fill the grid so every cage adds up" },
-  {
-    name: "Nonograms",
-    href: "/nonograms",
-    line: "Fill the grid to match the clues",
-    enabled: false,
-  },
+  { name: "Nonograms", href: "/nonograms", line: "Reveal the picture from the clues" },
 ];
 
 /** The games shown on the site, in order. */
