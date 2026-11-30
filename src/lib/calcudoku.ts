@@ -628,6 +628,7 @@ export function describeCell(options: {
   }
   if (conflict) parts.push("repeats in its row or column");
   if (cageStatus === "violated") parts.push("cage not met");
+  if (cageStatus === "satisfied" && cage.operation !== "given") parts.push("cage done");
   return parts.join(", ");
 }
 

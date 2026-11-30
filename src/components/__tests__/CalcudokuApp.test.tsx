@@ -75,6 +75,12 @@ describe("Calcudoku", () => {
     expect(cell(4, 3).getAttribute("aria-label")).toBe(
       "Row 4, column 3, cage 2 divided by, 2 cells, empty"
     );
+    // A full cage that meets its target reads as done, and its clue dims.
+    expect(cell(1, 1).getAttribute("aria-label")).toBe(
+      "Row 1, column 1, cage 2 minus, 2 cells, 1, cage done"
+    );
+    expect(cell(1, 1).querySelector("span")?.className).toContain("text-fg-tertiary");
+    expect(cell(4, 3).querySelector("span")?.className).toContain("text-fg-secondary");
 
     // Notes: N switches the pad to pencil marks.
     await user.click(cell(4, 3));
