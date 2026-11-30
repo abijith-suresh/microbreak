@@ -126,11 +126,17 @@ test.describe("moving between home and a game", () => {
     });
   const revealed = (page: Page) =>
     page.evaluate(() => (window as unknown as { revealed?: boolean }).revealed);
+  /**
+   * Chrome only starts a transition from a page that has been revealed (its first pagereveal
+   * and rendering update). page.goto resolves on load, which can come first on a busy machine.
+   */
+  const waitForReveal = (page: Page) => page.waitForFunction(() => "revealed" in window);
 
   for (const name of ["Sudoku", "Calcudoku"]) {
     test(`morphs into ${name} and back`, async ({ page }) => {
       await page.addInitScript(recordReveal);
       await page.goto("/");
+      await waitForReveal(page);
       await card(page, name).click();
       await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
       expect(await revealed(page)).toBe(true);
@@ -160,6 +166,7 @@ test.describe("moving between home and a game", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(recordReveal);
     await page.goto("/");
+    await waitForReveal(page);
     await card(page, "Wordle").click();
     await expect(page.getByRole("heading", { level: 1, name: "Wordle" })).toBeVisible();
     expect(await revealed(page)).toBe(false);
