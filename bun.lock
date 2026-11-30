@@ -7,7 +7,7 @@
       "dependencies": {
         "@astrojs/sitemap": "^3.7.6",
         "@astrojs/solid-js": "^7.1.6",
-        "@lucide/astro": "^1.81.0",
+        "@lucide/astro": "^1.82.0",
         "@tailwindcss/vite": "^4.3.5",
         "astro": "^7.4.13",
         "solid-js": "^1.9.19",
@@ -300,7 +300,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@lucide/astro": ["@lucide/astro@1.81.0", "", { "peerDependencies": { "astro": "^4 || ^5 || ^6 || ^7" } }, "sha512-/jg5boI+2ITMDPV2NhCw4rZY6IxXEbFtHMxwnvaMrhwQho82EPTi1syLWQSBRXFqzVC9PwDBesY9twNmCqZgXA=="],
+    "@lucide/astro": ["@lucide/astro@1.82.0", "", { "peerDependencies": { "astro": "^4 || ^5 || ^6 || ^7" } }, "sha512-Pgyqa07B4/RAehVO4tNNFmoD2OvSj0XjbsJLncl0JYWnCqfhPMR2Ko6RE44c91zX+YnAcYOp36shhPr7DbUUBA=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.4", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.4", "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.4" } }, "sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g=="],
 
