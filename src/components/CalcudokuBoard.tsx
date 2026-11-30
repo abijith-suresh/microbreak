@@ -164,6 +164,8 @@ export default function CalcudokuBoard(props: Props) {
                 const conflict = () => props.conflictedCells.has(key);
                 const status = () => props.cageStatuses[cageId()] ?? "incomplete";
                 const violated = () => status() === "violated";
+                // Full and meeting its target. Not proof the digits are right, so it only dims.
+                const done = () => status() === "satisfied" && !isGiven();
 
                 const highlight = () => {
                   const sel = props.selectedCell;
@@ -253,7 +255,11 @@ export default function CalcudokuBoard(props: Props) {
                       <span
                         aria-hidden="true"
                         class={`pointer-events-none absolute top-0.5 left-1 text-[10px] leading-none font-semibold md:top-1 md:left-1.5 md:text-xs ${
-                          violated() ? "text-error" : "text-fg-secondary"
+                          violated()
+                            ? "text-error"
+                            : done()
+                              ? "text-fg-tertiary opacity-60"
+                              : "text-fg-secondary"
                         }`}
                       >
                         {cageLabel(cage())}

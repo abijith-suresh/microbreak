@@ -469,6 +469,9 @@ describe("labels", () => {
     expect(describeCell({ ...base, value: 4, conflict: true, cageStatus: "violated" })).toBe(
       "Row 3, column 1, cage 9 plus, 3 cells, 4, repeats in its row or column, cage not met"
     );
+    expect(describeCell({ ...base, value: 4, cageStatus: "satisfied" })).toBe(
+      "Row 3, column 1, cage 9 plus, 3 cells, 4, cage done"
+    );
     expect(
       describeCell({
         ...base,
