@@ -1,4 +1,0 @@
-{
-  "baseBranch": "main",
-  "privatePackages": { "version": true, "tag": false }
-}
