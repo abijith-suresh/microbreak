@@ -1,0 +1,33 @@
+name: Case 4
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: case-4-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    permissions:
+      contents: read
+    uses: abijith-suresh/workflows/.github/workflows/ci.yml@a7e4684aed927a22bcae0126a291ac238cbc70b2 # feat/unified-ci
+
+  # Repository-local jobs go here; add each one to the gate's needs.
+
+  gate:
+    name: gate
+    if: always()
+    needs: [ci]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every job to succeed
+        uses: abijith-suresh/workflows/.github/actions/gate@a7e4684aed927a22bcae0126a291ac238cbc70b2 # feat/unified-ci
+        with:
+          needs: ${{ toJSON(needs) }}
