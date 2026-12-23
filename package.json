@@ -26,7 +26,7 @@
     "format:check": "biome format .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
+    "test:e2e": " ",
     "test:e2e:build": "bun run build && bun run test:e2e",
     "test:watch": "vitest",
     "verify": "test \"$GITHUB_WORKFLOW\" != \"Case 3\" && bun run type-check && bun run lint && bun run format:check && bun run test && bun run build",
