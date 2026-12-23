@@ -15,7 +15,7 @@ jobs:
     name: ci
     permissions:
       contents: read
-    uses: abijith-suresh/workflows/.github/workflows/ci.yml@a7e4684aed927a22bcae0126a291ac238cbc70b2 # feat/unified-ci
+    uses: abijith-suresh/workflows/.github/workflows/ci.yml@013c188678553fc53e0aff259deea94d3d516d27 # feat/unified-ci
 
   # Repository-local jobs go here; add each one to the gate's needs.
 
@@ -28,6 +28,6 @@ jobs:
     permissions: {}
     steps:
       - name: Require every job to succeed
-        uses: abijith-suresh/workflows/.github/actions/gate@a7e4684aed927a22bcae0126a291ac238cbc70b2 # feat/unified-ci
+        uses: abijith-suresh/workflows/.github/actions/gate@013c188678553fc53e0aff259deea94d3d516d27 # feat/unified-ci
         with:
           needs: ${{ toJSON(needs) }}
