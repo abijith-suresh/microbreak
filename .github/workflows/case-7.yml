@@ -1,4 +1,4 @@
-name: Case 3
+name: Case 7
 
 on:
   pull_request:
@@ -7,7 +7,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: case-3-${{ github.event.pull_request.number }}
+  group: case-7-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:

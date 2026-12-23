@@ -1,4 +1,4 @@
-name: Case 6
+name: Case 10
 
 on:
   pull_request:
@@ -7,7 +7,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: case-6-${{ github.event.pull_request.number }}
+  group: case-10-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
@@ -16,6 +16,8 @@ jobs:
     permissions:
       contents: read
     uses: abijith-suresh/workflows/.github/workflows/ci.yml@a7e4684aed927a22bcae0126a291ac238cbc70b2 # feat/unified-ci
+    with:
+      browser-jobs: 0
 
   # Repository-local jobs go here; add each one to the gate's needs.
 
