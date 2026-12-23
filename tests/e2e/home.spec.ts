@@ -104,14 +104,57 @@ test.describe("moving between home and a game", () => {
     "Needs cross-document view transitions"
   );
 
+  type RevealRecord = {
+    hasTransition: boolean;
+    ready: Promise<void>;
+    animations: { pseudoElement: string; playState: AnimationPlayState }[];
+  };
+
   const recordReveal = () =>
     window.addEventListener("pagereveal", (e) => {
-      (window as unknown as { revealed: boolean }).revealed = Boolean(
-        (e as unknown as { viewTransition: unknown }).viewTransition
-      );
+      const vt = (e as unknown as { viewTransition: { ready: Promise<void> } | null })
+        .viewTransition;
+      const win = window as unknown as { revealed?: boolean; revealRecord?: RevealRecord };
+      win.revealed = Boolean(vt);
+      if (!vt) {
+        win.revealRecord = { hasTransition: false, ready: Promise.resolve(), animations: [] };
+        return;
+      }
+      const record: RevealRecord = {
+        hasTransition: true,
+        ready: vt.ready.then(
+          () => {
+            record.animations = document.getAnimations().flatMap((a) => {
+              const pseudoElement = (a.effect as KeyframeEffect | null)?.pseudoElement;
+              return pseudoElement ? [{ pseudoElement, playState: a.playState }] : [];
+            });
+          },
+          () => {
+            record.animations = [];
+          }
+        ),
+        animations: [],
+      };
+      win.revealRecord = record;
     });
   const revealed = (page: Page) =>
     page.evaluate(() => (window as unknown as { revealed?: boolean }).revealed);
+  const revealAnimations = (page: Page) =>
+    page.evaluate(async () => {
+      const record = (window as unknown as { revealRecord?: RevealRecord }).revealRecord;
+      if (!record) return null;
+      await record.ready;
+      return record.animations;
+    });
+  const expectBoardMorph = async (page: Page, slug: string) => {
+    const animations = await revealAnimations(page);
+    expect(animations).not.toBeNull();
+    if (!animations) return;
+    const byPseudo = new Map(animations.map((a) => [a.pseudoElement, a.playState]));
+    expect(byPseudo.get(`::view-transition-group(board-${slug})`)).toBe("running");
+    expect(byPseudo.has(`::view-transition-old(board-${slug})`)).toBe(true);
+    expect(byPseudo.has(`::view-transition-new(board-${slug})`)).toBe(true);
+  };
 
   for (const name of ["Sudoku", "Calcudoku"]) {
     test(`morphs into ${name} and back`, async ({ page }) => {
@@ -126,6 +169,37 @@ test.describe("moving between home and a game", () => {
       expect(await revealed(page)).toBe(true);
     });
   }
+
+  test("still morphs when stylesheets load late", async ({ page }) => {
+    let delayedCss = 0;
+    await page.route("**/*.css", async (route) => {
+      const response = await route.fetch();
+      delayedCss += 1;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), "cache-control": "no-store" },
+      });
+    });
+
+    await page.addInitScript(recordReveal);
+    await page.goto("/");
+
+    const cssOnHome = delayedCss;
+    expect(cssOnHome).toBeGreaterThan(0);
+    await card(page, "Sudoku").click();
+    await expect(page.getByRole("heading", { level: 1, name: "Sudoku" })).toBeVisible();
+    expect(delayedCss).toBeGreaterThan(cssOnHome);
+    expect(await revealed(page)).toBe(true);
+    await expectBoardMorph(page, "sudoku");
+
+    const cssOnGame = delayedCss;
+    await page.getByRole("link", { name: "Back to games" }).click();
+    await expect(card(page, "Sudoku")).toBeVisible();
+    expect(delayedCss).toBeGreaterThan(cssOnGame);
+    expect(await revealed(page)).toBe(true);
+    await expectBoardMorph(page, "sudoku");
+  });
 
   test("just navigates with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });

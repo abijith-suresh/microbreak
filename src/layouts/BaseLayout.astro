@@ -6,12 +6,15 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Hold first paint and view-transition snapshot until the SSR board and title are parsed. */
+  waitForBoard?: boolean;
 }
 
 const {
   title = "Microbreak — Think while your agents work",
   description = "Puzzles that take real thought, for while your coding agents work. Leave mid-game and pick up where you left off.",
   image = "/og-image.png",
+  waitForBoard = false,
 } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -65,6 +68,18 @@ const imageUrl = new URL(image, url).href;
       type="font/woff2"
       crossorigin
     />
+    <style is:inline>
+      /* Moving between home and a game, a card's board and name morph into the game's board and
+         title (view-transition-name board-<game> and title-<game> on both pages). Inline so
+         Chromium sees the opt-in even when the external stylesheet loads late. Browsers without
+         cross-document view transitions, and anyone who prefers reduced motion, just navigate. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    {waitForBoard && <link rel="expect" href="#board-ready" blocking="render" />}
     <title>{title}</title>
     <script is:inline define:vars={{ themeKey: STORAGE_KEYS.theme }}>
       (function () {
@@ -87,5 +102,6 @@ const imageUrl = new URL(image, url).href;
   </head>
   <body class="bg-bg text-fg font-body antialiased">
     <slot />
+    {waitForBoard && <div id="board-ready" hidden />}
   </body>
 </html>

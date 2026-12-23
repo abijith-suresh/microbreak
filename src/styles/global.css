@@ -269,15 +269,7 @@
 }
 
 /* ─── Page transitions ─── */
-/* Moving between home and a game, a card's board and name morph into the game's board and
-   title (view-transition-name board-<game> and title-<game> on both pages). Browsers without
-   cross-document view transitions, and anyone who prefers reduced motion, just navigate. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
+/* The @view-transition opt-in lives inline in BaseLayout.astro so late CSS cannot skip it. */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
