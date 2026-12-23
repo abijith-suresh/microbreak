@@ -18,7 +18,7 @@ tracking, streaks, notifications, or leaderboards.
 
 ## Run it locally
 
-You need Bun and Node 24. Exact versions are in `mise.toml`.
+You need Bun and Node 26. Exact versions are in `mise.toml`.
 
 ```bash
 git clone https://github.com/abijith-suresh/microbreak.git

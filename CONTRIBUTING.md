@@ -4,7 +4,7 @@ These notes apply to people and coding agents alike.
 
 ## Setup
 
-You need Bun and Node 24. `mise.toml` pins both versions.
+You need Bun and Node 26. `mise.toml` pins both versions.
 
 ```bash
 bun install
