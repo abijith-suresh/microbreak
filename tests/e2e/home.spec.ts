@@ -127,6 +127,35 @@ test.describe("moving between home and a game", () => {
     });
   }
 
+  test("still morphs when stylesheets load late", async ({ page }) => {
+    let delayedCss = 0;
+    await page.route("**/*.css", async (route) => {
+      const response = await route.fetch();
+      delayedCss += 1;
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), "cache-control": "no-store" },
+      });
+    });
+
+    await page.addInitScript(recordReveal);
+    await page.goto("/");
+
+    const cssOnHome = delayedCss;
+    expect(cssOnHome).toBeGreaterThan(0);
+    await card(page, "Sudoku").click();
+    await expect(page.getByRole("heading", { level: 1, name: "Sudoku" })).toBeVisible();
+    expect(delayedCss).toBeGreaterThan(cssOnHome);
+    expect(await revealed(page)).toBe(true);
+
+    const cssOnGame = delayedCss;
+    await page.getByRole("link", { name: "Back to games" }).click();
+    await expect(card(page, "Sudoku")).toBeVisible();
+    expect(delayedCss).toBeGreaterThan(cssOnGame);
+    expect(await revealed(page)).toBe(true);
+  });
+
   test("just navigates with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(recordReveal);

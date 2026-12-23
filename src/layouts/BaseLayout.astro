@@ -65,6 +65,17 @@ const imageUrl = new URL(image, url).href;
       type="font/woff2"
       crossorigin
     />
+    <style is:inline>
+      /* Moving between home and a game, a card's board and name morph into the game's board and
+         title (view-transition-name board-<game> and title-<game> on both pages). Inline so
+         Chromium sees the opt-in even when the external stylesheet loads late. Browsers without
+         cross-document view transitions, and anyone who prefers reduced motion, just navigate. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <title>{title}</title>
     <script is:inline define:vars={{ themeKey: STORAGE_KEYS.theme }}>
       (function () {
