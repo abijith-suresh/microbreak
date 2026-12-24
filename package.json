@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/solid-js": "^8.0.0",
     "@lucide/astro": "^1.82.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
