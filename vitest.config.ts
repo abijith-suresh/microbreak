@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os";
 import solid from "vite-plugin-solid";
 import { defineConfig } from "vitest/config";
 
@@ -6,6 +7,8 @@ const alias = { "@": "/src" };
 export default defineConfig({
   resolve: { alias },
   test: {
+    // Leave room for checks in other worktrees without raising small machines' defaults.
+    maxWorkers: process.env.CI || availableParallelism() <= 4 ? undefined : 4,
     testTimeout: 60_000,
     coverage: {
       provider: "v8",
