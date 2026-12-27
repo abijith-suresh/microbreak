@@ -30,6 +30,9 @@ bunx playwright install --with-deps chromium firefox webkit
 bun run test:e2e:build
 ```
 
+If the preview port is busy, run `E2E_PORT=4399 bun run test:e2e:build` on a free port. The tests
+start their own preview so they cannot run against another checkout.
+
 CI runs `verify` and the browser tests in Chromium, Firefox, and WebKit on every pull request.
 
 ## Making a change
