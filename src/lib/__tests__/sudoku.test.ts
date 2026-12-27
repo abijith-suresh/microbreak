@@ -4,7 +4,8 @@
  * Covers: generation, validation, and edge cases
  * for 4×4, 6×6, and 9×9 grids at all difficulty levels.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { createSeededRandom } from "../random";
 import {
   type Board,
   type Difficulty,
@@ -268,19 +269,23 @@ describe("generate", () => {
     expect(same).toBe(false);
   });
 
-  it("clue counts should respect difficulty ordering (harder = fewer clues)", () => {
-    const easy = generate(9, "easy");
-    const medium = generate(9, "medium");
-    const hard = generate(9, "hard");
-
-    const easyClues = countClues(easy.puzzle);
-    const mediumClues = countClues(medium.puzzle);
-    const hardClues = countClues(hard.puzzle);
-
-    expect(easyClues).toBeGreaterThan(hardClues);
-    // Medium should be between easy and hard (with some tolerance for rounding)
-    expect(mediumClues).toBeLessThanOrEqual(easyClues);
-    expect(mediumClues).toBeGreaterThanOrEqual(hardClues);
+  it("removes at least as many clues on harder settings for the same board", () => {
+    // Uniqueness can stop removal early. Compare the same solution and removal order.
+    const random = vi.spyOn(Math, "random");
+    function clues(difficulty: Difficulty) {
+      random.mockImplementation(createSeededRandom(42));
+      return countClues(generate(9, difficulty).puzzle);
+    }
+    try {
+      const easy = clues("easy");
+      const medium = clues("medium");
+      const hard = clues("hard");
+      expect(easy).toBeGreaterThan(hard);
+      expect(medium).toBeLessThanOrEqual(easy);
+      expect(medium).toBeGreaterThanOrEqual(hard);
+    } finally {
+      random.mockRestore();
+    }
   });
 
   it("generated puzzles should be uniquely solvable by an independent counter", () => {
