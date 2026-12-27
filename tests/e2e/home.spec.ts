@@ -76,12 +76,13 @@ test("keyboard focus plays a card's board too", async ({ page }) => {
 });
 
 test("with reduced motion the boards stay still", async ({ page }) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const resting = await board(page, "Sudoku").textContent();
 
   await card(page, "Sudoku").hover();
-  await page.waitForTimeout(800);
+  await page.clock.runFor(800);
   await expect(card(page, "Sudoku")).toHaveAttribute("data-animating", "false");
   expect(await board(page, "Sudoku").textContent()).toBe(resting);
 });
@@ -90,10 +91,11 @@ test("on touch screens the boards stay still", async ({ browser, browserName }) 
   test.skip(browserName === "firefox", "Firefox can't emulate a touch-only device");
   const context = await browser.newContext({ hasTouch: true, isMobile: true });
   const page = await context.newPage();
+  await page.clock.install();
   await page.goto("/");
 
   await card(page, "Wordle").focus();
-  await page.waitForTimeout(500);
+  await page.clock.runFor(500);
   await expect(card(page, "Wordle")).toHaveAttribute("data-animating", "false");
   await context.close();
 });
